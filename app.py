@@ -144,7 +144,7 @@ ax.legend()
 
 st.pyplot(fig)
 
- st.divider()
+st.divider()
 
 #Key inputs summary
  st.subheader("🔍 Key Inputs Summary")
