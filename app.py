@@ -122,27 +122,29 @@ with col2:
 
         st.divider()
 
- #Creating a grouped bar chart for lifestyle comparison
-st.subheader("📊 Your Lifestyle vs Typical Student")
-st.caption("Comparison of your inputs against typical student values.")
+        #Lifestyle comparison chart (only shown after prediction)
+        st.subheader("📊 Lifestyle Comparison")
+        st.caption("Comparison of your entered values against typical student values.")
 
-factors = ['Study\n(hrs/day)', 'Sleep\n(hrs/day)', 'Social Media\n(hrs/day)', 'Exercise\n(hrs/week)']
-your_values = [study_hours, sleep_hours, social_media, exercise]
-typical_values = [3.0, 7.0, 2.0, 3.0]
+        factors = ['Study\n(hrs/day)', 'Sleep\n(hrs/day)', 'Social Media\n(hrs/day)', 'Exercise\n(hrs/week)']
+        your_values = [study_hours, sleep_hours, social_media, exercise]
+        typical_values = [3.0, 7.0, 2.0, 3.0]
 
-x = np.arange(len(factors))
-width = 0.35
+        x = np.arange(len(factors))
+        width = 0.35
 
-fig, ax = plt.subplots(figsize=(8, 4))
-ax.bar(x - width/2, your_values, width, label='Your Input')
-ax.bar(x + width/2, typical_values, width, label='Typical Student')
+        fig, ax = plt.subplots(figsize=(6, 3))
+        ax.bar(x - width/2, your_values, width, label='Your Input')
+        ax.bar(x + width/2, typical_values, width, label='Typical Student')
 
-ax.set_xticks(x)
-ax.set_xticklabels(factors)
-ax.set_ylabel('Hours')
-ax.legend()
+        ax.set_xticks(x)
+        ax.set_xticklabels(factors)
+        ax.set_ylabel('Hours')
+        ax.legend()
 
-st.pyplot(fig)
+        plt.tight_layout()
+
+        st.pyplot(fig)
 
 st.divider()
 
