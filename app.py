@@ -146,24 +146,24 @@ with col2:
 
         st.pyplot(fig)
 
-st.divider()
+        st.divider()
 
-#Key inputs summary
-st.subheader("🔍 Key Inputs Summary")
+        #Key inputs summary
+        st.subheader("🔍 Key Inputs Summary")
 
-st.markdown(f"**Study Hours:** {study_hours} hrs/day")
-st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
-st.markdown(f"**Social Media:** {social_media} hrs/day")
-st.markdown(f"**Exercise:** {exercise} hrs/week")
+        st.markdown(f"**Study Hours:** {study_hours} hrs/day")
+        st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
+        st.markdown(f"**Social Media:** {social_media} hrs/day")
+        st.markdown(f"**Exercise:** {exercise} hrs/week")
 
-st.divider()
+        st.divider()
 
-#Insight explanation
-st.markdown("""
-    **Insight:**  
-    Higher social media use and lower sleep and exercise levels are associated with increased stress likelihood.
-    """)
+        #Insight explanation
+        st.markdown("""
+            **Insight:**  
+            Higher social media use and lower sleep and exercise levels are associated with increased stress likelihood.
+         """)
 
-#Disclaimer
-st.caption("This prediction is based on patterns in the dataset and is not a medical or psychological diagnosis.")
+        #Disclaimer
+        st.caption("This prediction is based on patterns in the dataset and is not a medical or psychological diagnosis.")
 
