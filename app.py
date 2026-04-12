@@ -30,31 +30,40 @@ html, body, [class*="css"]  {
 </style>
 """, unsafe_allow_html=True)
 
+st.divider()
+
 #Creating a two-column layout
 col1, col2 = st.columns(2)
 
-#Adding the input section heading
+# adding the input section heading
+
 with col1:
     st.header("📊 Student Inputs")
 
-#Adding numerical input sliders
+#Adding academic factors
 with col1:
-    age = st.slider('Age', 16, 40, 20)
-    class_attendance_percent = st.slider('Class Attendance (%)', 0.0, 100.0, 80.0)
+    st.subheader("🎓 Academic Factors")
+    year = st.selectbox('University Year', [1, 2, 3, 4])
     study_hours = st.slider('Study Hours Per Day', 0.0, 12.0, 3.0)
+    class_attendance_percent = st.slider('Class Attendance (%)', 0.0, 100.0, 80.0)
+    exam_prep = st.slider('Exam Preparation Days', 0, 60, 10)
+
+#Adding lifestyle factors
+with col1:
+    st.subheader("🛌 Lifestyle Factors")
     sleep_hours = st.slider('Sleep Hours Per Day', 0.0, 12.0, 7.0)
     social_media = st.slider('Social Media Hours Per Day', 0.0, 12.0, 2.0)
     gaming = st.slider('Gaming Hours Per Day', 0.0, 12.0, 1.0)
     exercise = st.slider('Exercise Hours Per Week', 0.0, 20.0, 3.0)
     screen_time = st.slider('Screen Time Hours Per Day', 0.0, 12.0, 5.0)
     coffee = st.slider('Coffee Consumption Per Day', 0, 10, 1)
-    exam_prep = st.slider('Exam Preparation Days', 0, 60, 10)
     extracurricular = st.slider('Extracurricular Hours Per Week', 0.0, 20.0, 2.0)
 
-#Adding categorical input boxes
+#Adding personal factors
 with col1:
+    st.subheader("👤 Personal Factors")
+    age = st.slider('Age', 16, 40, 20)
     gender = st.selectbox('Gender', ['Male', 'Female'])
-    year = st.selectbox('University Year', [1, 2, 3, 4])
     part_time = st.selectbox('Part-Time Job', ['Yes', 'No'])
     relationship = st.selectbox('Relationship Status', ['Single', 'In a Relationship'])
     income = st.selectbox('Family Income Level', ['Low', 'Middle', 'High'])
@@ -97,11 +106,11 @@ with col2:
 
         #Displaying result category
         if probability < 0.33:
-            st.success("🟢 Lower Stress Likelihood")
+            st.success("🟢 Lower Risk Of Stress")
         elif probability < 0.66:
-            st.warning("🟡 Moderate Stress Likelihood")
+            st.warning("🟡 Moderate Risk Of Stress")
         else:
-            st.error("🔴 Higher Stress Likelihood")
+            st.error("🔴 Higher Risk Of Stress")
 
         #Showing probability
         st.metric(label="Probability of Higher Stress", value=f"{probability:.2%}")
@@ -112,12 +121,14 @@ with col2:
         st.divider()
 
         #Lifestyle comparison chart
-        st.subheader("📊 Lifestyle Comparison")
+        st.subheader("📊 Your Lifestyle vs Typical Student")
+
+        st.caption("Comparison of your inputs against typical student values (hours per day or per week depending on factor).")
 
         chart_data = pd.DataFrame({
-            'Factor': ['Study Hours', 'Sleep Hours', 'Social Media Hours', 'Exercise Hours'],
+            'Factor': ['Study (hrs/day)', 'Sleep (hrs/day)', 'Social Media (hrs/day)', 'Exercise (hrs/week)'],
             'Your Input': [study_hours, sleep_hours, social_media, exercise],
-            'Typical Value': [3.0, 7.0, 2.0, 3.0]
+            'Typical Student': [3.0, 7.0, 2.0, 3.0]
         }).set_index('Factor')
 
         st.bar_chart(chart_data)
@@ -127,10 +138,10 @@ with col2:
         #Key inputs summary
         st.subheader("🔍 Key Inputs Summary")
 
-        st.write(f"**Study Hours:** {study_hours}")
-        st.write(f"**Sleep Hours:** {sleep_hours}")
-        st.write(f"**Social Media Hours:** {social_media}")
-        st.write(f"**Exercise Hours Per Week:** {exercise}")
+        st.markdown(f"**Study Hours:** {study_hours} hrs/day")
+        st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
+        st.markdown(f"**Social Media:** {social_media} hrs/day")
+        st.markdown(f"**Exercise:** {exercise} hrs/week")
 
         st.divider()
 
