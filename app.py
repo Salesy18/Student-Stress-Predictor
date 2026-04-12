@@ -2,6 +2,8 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import matplotlib.pyplot as plt
+import numpy as np
 
 st.set_page_config(
     page_title="Student Stress Predictor",
@@ -54,8 +56,8 @@ with col1:
     sleep_hours = st.slider('Sleep Hours Per Day', 0.0, 12.0, 7.0)
     social_media = st.slider('Social Media Hours Per Day', 0.0, 12.0, 2.0)
     gaming = st.slider('Gaming Hours Per Day', 0.0, 12.0, 1.0)
+    screen_time = st.slider('Other Screen Time (non-social/gaming) Hours Per Day', 0.0, 12.0, 5.0)
     exercise = st.slider('Exercise Hours Per Week', 0.0, 20.0, 3.0)
-    screen_time = st.slider('Screen Time Hours Per Day', 0.0, 12.0, 5.0)
     coffee = st.slider('Coffee Consumption Per Day', 0, 10, 1)
     extracurricular = st.slider('Extracurricular Hours Per Week', 0.0, 20.0, 2.0)
 
@@ -120,37 +122,46 @@ with col2:
 
         st.divider()
 
-        #Lifestyle comparison chart
-        st.subheader("📊 Your Lifestyle vs Typical Student")
+ #Creating a grouped bar chart for lifestyle comparison
+st.subheader("📊 Your Lifestyle vs Typical Student")
+st.caption("Comparison of your inputs against typical student values.")
 
-        st.caption("Comparison of your inputs against typical student values (hours per day or per week depending on factor).")
+factors = ['Study\n(hrs/day)', 'Sleep\n(hrs/day)', 'Social Media\n(hrs/day)', 'Exercise\n(hrs/week)']
+your_values = [study_hours, sleep_hours, social_media, exercise]
+typical_values = [3.0, 7.0, 2.0, 3.0]
 
-        chart_data = pd.DataFrame({
-            'Factor': ['Study (hrs/day)', 'Sleep (hrs/day)', 'Social Media (hrs/day)', 'Exercise (hrs/week)'],
-            'Your Input': [study_hours, sleep_hours, social_media, exercise],
-            'Typical Student': [3.0, 7.0, 2.0, 3.0]
-        }).set_index('Factor')
+x = np.arange(len(factors))
+width = 0.35
 
-        st.bar_chart(chart_data)
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.bar(x - width/2, your_values, width, label='Your Input')
+ax.bar(x + width/2, typical_values, width, label='Typical Student')
 
-        st.divider()
+ax.set_xticks(x)
+ax.set_xticklabels(factors)
+ax.set_ylabel('Hours')
+ax.legend()
 
-        #Key inputs summary
-        st.subheader("🔍 Key Inputs Summary")
+st.pyplot(fig)
 
-        st.markdown(f"**Study Hours:** {study_hours} hrs/day")
-        st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
-        st.markdown(f"**Social Media:** {social_media} hrs/day")
-        st.markdown(f"**Exercise:** {exercise} hrs/week")
+ st.divider()
 
-        st.divider()
+#Key inputs summary
+ st.subheader("🔍 Key Inputs Summary")
 
-        #Insight explanation
-        st.markdown("""
-        **Insight:**  
-        Higher social media use and lower sleep and exercise levels are associated with increased stress likelihood.
-        """)
+st.markdown(f"**Study Hours:** {study_hours} hrs/day")
+st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
+st.markdown(f"**Social Media:** {social_media} hrs/day")
+st.markdown(f"**Exercise:** {exercise} hrs/week")
 
-        #Disclaimer
-        st.caption("This prediction is based on patterns in the dataset and is not a medical or psychological diagnosis.")
+st.divider()
+
+#Insight explanation
+st.markdown("""
+    **Insight:**  
+    Higher social media use and lower sleep and exercise levels are associated with increased stress likelihood.
+    """)
+
+#Disclaimer
+st.caption("This prediction is based on patterns in the dataset and is not a medical or psychological diagnosis.")
 
