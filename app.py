@@ -23,8 +23,6 @@ This tool estimates the **likelihood of higher stress** based on student lifesty
 Adjust the inputs below to explore how different factors may influence stress likelihood.
 """)
 
-st.divider()
-
 #Increasing text size for readability
 st.markdown("""
 <style>
