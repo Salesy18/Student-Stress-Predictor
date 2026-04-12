@@ -147,7 +147,7 @@ st.pyplot(fig)
 st.divider()
 
 #Key inputs summary
- st.subheader("🔍 Key Inputs Summary")
+st.subheader("🔍 Key Inputs Summary")
 
 st.markdown(f"**Study Hours:** {study_hours} hrs/day")
 st.markdown(f"**Sleep Hours:** {sleep_hours} hrs/day")
