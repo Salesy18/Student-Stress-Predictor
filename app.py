@@ -23,6 +23,8 @@ This tool estimates the **likelihood of higher stress** based on student lifesty
 Adjust the inputs below to explore how different factors may influence stress likelihood.
 """)
 
+st.divider()
+
 #Increasing text size for readability
 st.markdown("""
 <style>
@@ -133,19 +135,22 @@ with col2:
         x = np.arange(len(factors))
         width = 0.35
 
-        fig, ax = plt.subplots(figsize=(6, 3))
+        fig, ax = plt.subplots(figsize=(5, 2.5))
         ax.bar(x - width/2, your_values, width, label='Your Input')
         ax.bar(x + width/2, typical_values, width, label='Typical Student')
 
         ax.set_xticks(x)
         ax.set_xticklabels(factors)
         ax.set_ylabel('Hours')
+        ax.set_ylim(0, 10)
         ax.legend()
 
         plt.tight_layout()
 
         st.pyplot(fig)
 
+        st.caption("Values above the typical range may contribute to higher stress depending on the factor.")
+        
         st.divider()
 
         #Key inputs summary
@@ -165,5 +170,5 @@ with col2:
          """)
 
         #Disclaimer
-        st.caption("This prediction is based on patterns in the dataset and is not a medical or psychological diagnosis.")
+        st.caption("This prediction is based on patterns learned from the dataset and should not be considered a medical or psychological diagnosis.")
 
